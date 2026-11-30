@@ -5,7 +5,9 @@ import { fileURLToPath, URL } from 'node:url';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/history_exibition_web/',
+  base: process.env.GITHUB_PAGES === 'true'
+    ? '/history_exibition_web/'
+    : '/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
